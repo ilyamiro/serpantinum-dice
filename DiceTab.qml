@@ -55,7 +55,7 @@ QuickActionTab {
                 width: (root.width - plugin.s(24) - kindRow.spacing * (root.kinds.length - 1)) / root.kinds.length
                 horizontalPadding: 0
                 text: "d" + modelData
-                textFontSize: plugin.s(11)
+                textFontSize: plugin.s(12)
                 accentColor: picked ? plugin.theme.mauve : plugin.theme.surface0
                 textColor: picked ? plugin.theme.crust : plugin.theme.text
                 onClicked: root.pick(modelData)
@@ -112,44 +112,65 @@ QuickActionTab {
         anchors.margins: plugin.s(12)
         height: plugin.s(36)
 
-        Row {
+        Rectangle {
+            id: stepperBox
+
             anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: plugin.s(6)
+            width: stepper.width
+            height: parent.height
+            radius: plugin.theme.borderRadius
+            color: plugin.theme.surface0
 
-            PluginIconButton {
-                icon: "󰍴"
-                enabled: root.count > 1 && !root.rolling
-                opacity: enabled ? 1 : 0.4
-                onClicked: root.resize(-1)
-            }
+            Row {
+                id: stepper
 
-            PluginText {
-                anchors.verticalCenter: parent.verticalCenter
-                width: plugin.s(18)
-                horizontalAlignment: Text.AlignHCenter
-                text: root.count
-                font.bold: true
-            }
+                height: parent.height
 
-            PluginIconButton {
-                icon: "󰐕"
-                enabled: root.count < root.maxCount && !root.rolling
-                opacity: enabled ? 1 : 0.4
-                onClicked: root.resize(1)
+                PluginIconButton {
+                    size: controls.height
+                    icon: "󰍴"
+                    enabled: root.count > 1 && !root.rolling
+                    opacity: enabled ? 1 : 0.4
+                    onClicked: root.resize(-1)
+                }
+
+                PluginText {
+                    width: plugin.s(20)
+                    height: parent.height
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    text: root.count
+                    font.pixelSize: plugin.s(16)
+                    font.bold: true
+                }
+
+                PluginIconButton {
+                    size: controls.height
+                    icon: "󰐕"
+                    enabled: root.count < root.maxCount && !root.rolling
+                    opacity: enabled ? 1 : 0.4
+                    onClicked: root.resize(1)
+                }
             }
         }
 
         PluginText {
-            anchors.centerIn: parent
+            anchors.left: stepperBox.right
+            anchors.right: rollButton.left
+            anchors.verticalCenter: parent.verticalCenter
+            horizontalAlignment: Text.AlignHCenter
             text: root.rolling ? "…" : root.total
-            font.pixelSize: plugin.s(24)
+            font.pixelSize: plugin.s(20)
             font.bold: true
         }
 
         PluginButton {
+            id: rollButton
+
             anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
+            height: parent.height
+            horizontalPadding: plugin.s(18)
+            textFontSize: plugin.s(14)
             text: plugin.t("roll", "Roll")
             accentColor: plugin.theme.mauve
             textColor: plugin.theme.crust
