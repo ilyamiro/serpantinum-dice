@@ -30,11 +30,13 @@ QuickActionTab {
         plugin.setSetting("sides", kind);
     }
 
-    function resize(by) {
-        const next = count + by;
-        if (next < 1 || next > maxCount) return;
-        plugin.setSetting("values", by > 0 ? values.concat(draw(sides, 1)) : values.slice(0, next));
+    function resize(size) {
+        if (size === count) return;
+        rolling = false;
+        plugin.setSetting("values", values.slice(0, size).concat(draw(sides, Math.max(0, size - count))));
     }
+
+    onCountChanged: countSelector.value = count
 
     Row {
         id: kindRow
@@ -112,50 +114,21 @@ QuickActionTab {
         anchors.margins: plugin.s(12)
         height: plugin.s(36)
 
-        Rectangle {
-            id: stepperBox
+        PluginNumber {
+            id: countSelector
 
             anchors.left: parent.left
-            width: stepper.width
+            width: root.plugin.s(120)
             height: parent.height
-            radius: plugin.theme.borderRadius
-            color: plugin.theme.surface0
-
-            Row {
-                id: stepper
-
-                height: parent.height
-
-                PluginIconButton {
-                    size: controls.height
-                    icon: "󰍴"
-                    enabled: root.count > 1 && !root.rolling
-                    opacity: enabled ? 1 : 0.4
-                    onClicked: root.resize(-1)
-                }
-
-                PluginText {
-                    width: plugin.s(20)
-                    height: parent.height
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    text: root.count
-                    font.pixelSize: plugin.s(16)
-                    font.bold: true
-                }
-
-                PluginIconButton {
-                    size: controls.height
-                    icon: "󰐕"
-                    enabled: root.count < root.maxCount && !root.rolling
-                    opacity: enabled ? 1 : 0.4
-                    onClicked: root.resize(1)
-                }
-            }
+            fontPixelSize: root.plugin.s(14)
+            from: 1
+            to: root.maxCount
+            Component.onCompleted: value = root.count
+            onTriggered: root.resize(value)
         }
 
         PluginText {
-            anchors.left: stepperBox.right
+            anchors.left: countSelector.right
             anchors.right: rollButton.left
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignHCenter
