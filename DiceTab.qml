@@ -20,8 +20,8 @@ QuickActionTab {
     }
 
     function roll() {
-        plugin.setSetting("values", draw(sides, count));
         for (let i = 0; i < dice.count; i++) dice.itemAt(i).roll();
+        plugin.setSetting("values", draw(sides, count));
     }
 
     function pick(kind) {

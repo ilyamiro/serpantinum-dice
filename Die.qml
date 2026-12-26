@@ -11,13 +11,16 @@ Item {
     property int order: 0
 
     readonly property bool rolling: spin.running
-    readonly property int face: rolling ? 1 + (Math.floor(progress * 9) * 7 + order * 5 + value) % sides : value
-    readonly property bool best: sides === 20 && value === 20 && !rolling
-    readonly property bool worst: sides === 20 && value === 1 && !rolling
+    readonly property int step: Math.floor(progress * 9)
+    readonly property bool tumbling: step > 0 && step < 8
+    readonly property int face: tumbling ? 1 + (step * 7 + order * 5 + value) % sides : (step === 0 ? previous : value)
+    readonly property bool best: sides === 20 && face === 20 && !tumbling
+    readonly property bool worst: sides === 20 && face === 1 && !tumbling
     readonly property color body: best ? plugin.theme.green : (worst ? plugin.theme.red : plugin.theme.mauve)
     readonly property color ink: plugin.theme.crust
 
     property real progress: 1
+    property int previous: 1
 
     readonly property var outlines: ({
         4: "M 50 10 L 94 86 L 6 86 Z",
@@ -36,6 +39,7 @@ Item {
     })
 
     function roll() {
+        previous = face;
         spin.restart();
     }
 
