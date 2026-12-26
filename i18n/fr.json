@@ -1,0 +1,5 @@
+{
+  "name": "Dés",
+  "description": "Lancez jusqu'à six dés, du d4 au d100, dans le panneau d'actions rapides",
+  "roll": "Lancer"
+}

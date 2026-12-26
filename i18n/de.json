@@ -1,0 +1,5 @@
+{
+  "name": "Würfel",
+  "description": "Wirf bis zu sechs Würfel, von d4 bis d100, im Schnellaktionen-Panel",
+  "roll": "Würfeln"
+}

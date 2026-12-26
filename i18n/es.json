@@ -1,0 +1,5 @@
+{
+  "name": "Dados",
+  "description": "Lanza hasta seis dados, de d4 a d100, en el panel de acciones rápidas",
+  "roll": "Lanzar"
+}

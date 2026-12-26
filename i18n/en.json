@@ -1,0 +1,5 @@
+{
+  "name": "Dice",
+  "description": "Roll up to six dice, from d4 to d100, in the quick actions panel",
+  "roll": "Roll"
+}

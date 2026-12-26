@@ -1,0 +1,5 @@
+{
+  "name": "Dados",
+  "description": "Role até seis dados, de d4 a d100, no painel de ações rápidas",
+  "roll": "Rolar"
+}

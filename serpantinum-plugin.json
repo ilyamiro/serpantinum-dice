@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "serpantinum.dice",
+  "name": "@name",
+  "version": "1.0.0",
+  "description": "@description",
+  "authors": ["ilyamiro"],
+  "license": "MIT",
+  "homepage": "https://github.com/ilyamiro/serpantinum-dice",
+  "tags": ["fun", "games", "dice", "random"],
+  "api": 1,
+  "icon": "󰝮",
+  "i18n": "i18n",
+  "contributes": {
+    "quickActions": [
+      { "id": "dice", "name": "@name", "icon": "󰝮", "file": "DiceTab.qml" }
+    ]
+  }
+}

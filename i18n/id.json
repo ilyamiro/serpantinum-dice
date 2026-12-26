@@ -1,0 +1,5 @@
+{
+  "name": "Dadu",
+  "description": "Lempar hingga enam dadu, dari d4 sampai d100, di panel tindakan cepat",
+  "roll": "Lempar"
+}
